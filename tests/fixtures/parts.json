@@ -1,0 +1,17 @@
+{
+ "block_theme": true,
+ "parts": [
+  {
+   "slug": "footer",
+   "area": "footer",
+   "title": "Footer",
+   "content": "<!-- wp:group {\"style\":{\"color\":{\"background\":\"#173f42\",\"text\":\"#ffffff\"},\"elements\":{\"link\":{\"color\":{\"text\":\"#ffffff\"}}},\"spacing\":{\"padding\":{\"top\":\"40px\",\"bottom\":\"40px\",\"left\":\"32px\",\"right\":\"32px\"}}},\"layout\":{\"type\":\"constrained\"}} --><div class=\"wp-block-group has-text-color has-background has-link-color\" style=\"color:#ffffff;background-color:#173f42;padding-top:40px;padding-right:32px;padding-bottom:40px;padding-left:32px\"><!-- wp:paragraph --><p><strong>Harbor Dental</strong> is open Monday to Friday, 8 am to 6 pm.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p>12 Quay Street. <a href=\"/services/\">See all services</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->"
+  },
+  {
+   "slug": "header",
+   "area": "header",
+   "title": "Header",
+   "content": "<!-- wp:group {\"style\":{\"spacing\":{\"padding\":{\"top\":\"20px\",\"bottom\":\"20px\",\"left\":\"32px\",\"right\":\"32px\"}}},\"layout\":{\"type\":\"flex\",\"justifyContent\":\"space-between\"}} --><div class=\"wp-block-group\" style=\"padding-top:20px;padding-right:32px;padding-bottom:20px;padding-left:32px\"><!-- wp:site-title {\"level\":0} /--><!-- wp:navigation {\"overlayMenu\":\"never\"} --><!-- wp:navigation-link {\"label\":\"Home\",\"url\":\"/home/\"} /--><!-- wp:navigation-link {\"label\":\"Services\",\"url\":\"/services/\"} /--><!-- /wp:navigation --></div><!-- /wp:group -->"
+  }
+ ]
+}

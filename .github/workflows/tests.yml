@@ -1,0 +1,51 @@
+name: tests
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  live-wordpress:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: mariadb:11
+        env: { MARIADB_ROOT_PASSWORD: root, MARIADB_DATABASE: wp }
+        ports: ["3306:3306"]
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "8.3", extensions: "mysqli, gd, intl", tools: "wp-cli", coverage: none }
+      - run: pip install -r requirements.txt
+      - name: Install WordPress, Elementor and Yoast SEO
+        run: |
+          php -l wp-plugin/mcp-site-editor/mcp-site-editor.php
+          mkdir site && cd site
+          wp core download
+          wp config create --dbname=wp --dbuser=root --dbpass=root --dbhost=127.0.0.1
+          wp config set WP_ENVIRONMENT_TYPE local
+          wp core install --url=http://127.0.0.1:8088 --title="Harbor Dental" --admin_user=admin --admin_password=ci-only --admin_email=ci@example.test --skip-email
+          wp theme install twentytwentyfour --activate
+          wp plugin install elementor wordpress-seo --activate
+          cp -r ../wp-plugin/mcp-site-editor wp-content/plugins/ && wp plugin activate mcp-site-editor
+          wp rewrite structure '/%postname%/'
+          wp eval-file ../demo/seed.php --user=1
+          PHP_CLI_SERVER_WORKERS=4 nohup php -S 127.0.0.1:8088 ../demo/router.php > /tmp/php.log 2>&1 &
+      - name: Live tests and the full demo run
+        run: |
+          export WP_TEST_URL=http://127.0.0.1:8088 WP_TEST_USER=admin
+          export WP_TEST_APP_PASSWORD="$(wp --path=site user application-password create admin ci --porcelain)"
+          python -m pytest -q tests/test_live.py
+          WP_URL=$WP_TEST_URL WP_USER=admin WP_APP_PASSWORD="$WP_TEST_APP_PASSWORD" WP_MEDIA_DIR=demo/media python demo/run_demo.py
