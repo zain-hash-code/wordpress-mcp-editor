@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "wordpress-editor": {
+      "command": "/path/to/wordpress-mcp-editor/.venv/bin/python",
+      "args": ["-m", "wpmcp.server"],
+      "cwd": "/path/to/wordpress-mcp-editor",
+      "env": {
+        "PYTHONPATH": "/path/to/wordpress-mcp-editor",
+        "WP_URL": "https://example.com",
+        "WP_USER": "editor-bot",
+        "WP_APP_PASSWORD": "xxxx xxxx xxxx xxxx xxxx xxxx",
+        "WP_MEDIA_DIR": "/path/to/images"
+      }
+    }
+  }
+}

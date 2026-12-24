@@ -1,0 +1,117 @@
+{
+  "site": {
+    "wordpress": "7.2",
+    "elementor": "3.35.0",
+    "seo": "yoast",
+    "theme": "twentytwentyfour"
+  },
+  "checks": {
+    "new button text is live": true,
+    "old button text is gone": true,
+    "new image is live": true,
+    "old image is gone": true,
+    "design identical (home)": true,
+    "design identical (services)": true,
+    "html lang is fr": true,
+    "French meta title": true,
+    "French meta description": true,
+    "French footer": true,
+    "French menu": true,
+    "links stay in French": true,
+    "hreflang tags": true,
+    "English page unchanged": true
+  },
+  "tool_calls": 17,
+  "refused_stale_edits": 1,
+  "test_1_seconds": 3.6,
+  "test_2_seconds": 7.2,
+  "calls": [
+    {
+      "tool": "site_info",
+      "seconds": 0.07,
+      "error": null
+    },
+    {
+      "tool": "list_pages",
+      "seconds": 0.06,
+      "error": null
+    },
+    {
+      "tool": "find_text",
+      "seconds": 0.62,
+      "error": null
+    },
+    {
+      "tool": "update_text",
+      "seconds": 0.37,
+      "error": "Error executing tool update_text: 297e430.text doesn't contain the text you expected, so nothing was changed. It now says: Book a visit"
+    },
+    {
+      "tool": "update_text",
+      "seconds": 0.94,
+      "error": null
+    },
+    {
+      "tool": "get_page",
+      "seconds": 0.37,
+      "error": null
+    },
+    {
+      "tool": "replace_image",
+      "seconds": 1.26,
+      "error": null
+    },
+    {
+      "tool": "get_translation_units",
+      "seconds": 0.36,
+      "error": null
+    },
+    {
+      "tool": "create_translation",
+      "seconds": 1.73,
+      "error": null
+    },
+    {
+      "tool": "set_status",
+      "seconds": 0.12,
+      "error": null
+    },
+    {
+      "tool": "get_translation_units",
+      "seconds": 0.36,
+      "error": null
+    },
+    {
+      "tool": "create_translation",
+      "seconds": 1.65,
+      "error": null
+    },
+    {
+      "tool": "set_status",
+      "seconds": 0.09,
+      "error": null
+    },
+    {
+      "tool": "list_template_parts",
+      "seconds": 0.07,
+      "error": null
+    },
+    {
+      "tool": "translate_template_part",
+      "seconds": 0.34,
+      "error": null
+    },
+    {
+      "tool": "translate_template_part",
+      "seconds": 0.32,
+      "error": null
+    },
+    {
+      "tool": "relink_language",
+      "seconds": 2.14,
+      "error": null
+    }
+  ],
+  "undo_snapshot_example": "1939e2ca-40f8-49e9-bea6-8a244dc211c6",
+  "image": "http://127.0.0.1:8088/wp-content/uploads/2026/12/new-treatment-room-4.jpg"
+}
