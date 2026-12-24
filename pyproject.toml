@@ -1,0 +1,11 @@
+[project]
+name = "wordpress-mcp-editor"
+version = "1.0.0"
+description = "MCP server that edits and translates live WordPress + Elementor pages without breaking the design."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = ["live: needs a throwaway WordPress site (set WP_TEST_URL, WP_TEST_USER, WP_TEST_APP_PASSWORD)"]
